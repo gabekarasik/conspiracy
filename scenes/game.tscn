@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blrwamxiv2mos"]
+
+[ext_resource type="Script" uid="uid://dq3a63kse8w5w" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cec40vjuyyjbg" path="res://scenes/hud.tscn" id="2_yqjtg"]
+
+[node name="Game" type="Node2D" unique_id=569576961]
+script = ExtResource("1_uwrxv")
+
+[node name="HUD" parent="." unique_id=853009887 instance=ExtResource("2_yqjtg")]
