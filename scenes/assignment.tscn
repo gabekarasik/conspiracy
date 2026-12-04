@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c10betxoohk0b"]
+
+[ext_resource type="Script" uid="uid://v5l0kq7ol82a" path="res://scripts/assignment.gd" id="1_k7732"]
+
+[node name="Assignment" type="VBoxContainer" unique_id=567090742]
+offset_right = 183.0
+offset_bottom = 58.0
+script = ExtResource("1_k7732")
+
+[node name="Label" type="Label" parent="." unique_id=123914764]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=296393048]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer" unique_id=1954602076]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Player Name"
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1892388300]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Submit
+"
+
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]

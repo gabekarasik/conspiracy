@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cfxcit64122bc"]
+
+[ext_resource type="Script" uid="uid://i2xc8782qt1s" path="res://scripts/roles/priest.gd" id="1_dxwg4"]
+
+[node name="Priest" type="Control" unique_id=1575575754]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dxwg4")

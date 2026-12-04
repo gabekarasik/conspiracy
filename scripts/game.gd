@@ -6,22 +6,28 @@ var unpaired_butlers : Array
 
 const EVIL_TEAM = ['Assassin', "Baron", "Prostitute", "Spy"]
 
-func _ready() -> void:
-	create_roles()
-	
+@export var assign : PackedScene
 
-func create_roles():
-	var dir = DirAccess.open("res://scripts/roles")
-	if dir:
-		dir.list_dir_begin()
-		var file = dir.get_next()
-		while file != "":
-			var script = load(dir.get_current_dir().path_join(file))
-			var new_player = script.new()
-			if new_player.role in EVIL_TEAM:
-				new_player.team = "Evil"
-			else:
-				new_player.team = "Good"
-			
-			file = dir.get_next()
-			file = dir.get_next()
+func _ready() -> void:
+	$Scroller.hide()
+	populate_players()
+	
+func populate_players():
+	var roles = $Roles
+	for child in roles.get_children():
+		if child.role in EVIL_TEAM:
+			child.team = "Evil"
+		else:
+			child.team = "Good"
+		
+		players[child.role] = child
+
+
+func _on_hud_play() -> void:
+	for role in players:
+		var player_assign = assign.instantiate()
+		player_assign.create(players[role])
+		
+		$Scroller/ScrollContainer/VBoxContainer.add_child(player_assign)
+	
+	$Scroller.show()

@@ -9,9 +9,10 @@ script = ExtResource("1_ahhtf")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -43.0
-offset_right = 43.0
-offset_bottom = 23.0
+offset_left = -202.0
+offset_top = 164.0
+offset_right = 202.0
+offset_bottom = 269.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 76
 text = "Conspiracy"
@@ -36,4 +37,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 53
 text = "Rules"
 
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/RulesButton" to="." method="_on_rules_button_pressed"]

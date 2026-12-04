@@ -16,8 +16,8 @@ var baptized : bool = false
 # Any player could have a Butler
 var butler : Player = null
 
-func _init() -> void:
-	var role_name = get_script().get_path().get_file().get_basename()
+func _ready() -> void:
+	var role_name = name
 	role_name = role_name.replace('_', ' ').capitalize()
 	role = role_name
 	

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dbmrrhao3h78p"]
+
+[ext_resource type="Script" uid="uid://vit81b1bs461" path="res://scripts/roles/fortune_teller.gd" id="1_h0bl7"]
+
+[node name="FortuneTeller" type="Control" unique_id=1990779525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h0bl7")

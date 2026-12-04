@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6forvi70ma5r"]
+
+[ext_resource type="Script" uid="uid://bmut8t3v8amsw" path="res://scripts/roles/hopeless_romantic.gd" id="1_u8ej3"]
+
+[node name="HopelessRomantic" type="Control" unique_id=798750664]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u8ej3")

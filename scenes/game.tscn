@@ -1,9 +1,63 @@
 [gd_scene format=3 uid="uid://blrwamxiv2mos"]
 
 [ext_resource type="Script" uid="uid://dq3a63kse8w5w" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://c10betxoohk0b" path="res://scenes/assignment.tscn" id="2_264po"]
 [ext_resource type="PackedScene" uid="uid://cec40vjuyyjbg" path="res://scenes/hud.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cmfaenuwwylmc" path="res://scenes/roles/ambassador.tscn" id="3_rysoc"]
+[ext_resource type="PackedScene" uid="uid://qlcvxshfn5yg" path="res://scenes/roles/assassin.tscn" id="4_ssvqc"]
+[ext_resource type="PackedScene" uid="uid://drwrh4s3jbv5n" path="res://scenes/roles/baron.tscn" id="5_264po"]
+[ext_resource type="PackedScene" uid="uid://cnxbcny8bf16r" path="res://scenes/roles/butler.tscn" id="6_1kice"]
+[ext_resource type="PackedScene" uid="uid://bt43kfq6eheq7" path="res://scenes/roles/constable.tscn" id="7_5newe"]
+[ext_resource type="PackedScene" uid="uid://dhhdqlocif3w1" path="res://scenes/roles/dame.tscn" id="8_37s47"]
+[ext_resource type="PackedScene" uid="uid://4l8n5mclauag" path="res://scenes/roles/detective.tscn" id="9_bt5mj"]
+[ext_resource type="PackedScene" uid="uid://wwt6ydxvvyfq" path="res://scenes/roles/forbidden_lover.tscn" id="10_e1j6l"]
+[ext_resource type="PackedScene" uid="uid://dbmrrhao3h78p" path="res://scenes/roles/fortune_teller.tscn" id="11_pl11u"]
+[ext_resource type="PackedScene" uid="uid://b6forvi70ma5r" path="res://scenes/roles/hopeless_romantic.tscn" id="12_bhx41"]
+[ext_resource type="PackedScene" uid="uid://dviq8thditv0d" path="res://scenes/roles/huntsman.tscn" id="13_qnb83"]
+[ext_resource type="PackedScene" uid="uid://bgk5jou3u3ly3" path="res://scenes/roles/mad_scientist.tscn" id="14_sww3w"]
+[ext_resource type="PackedScene" uid="uid://cfxcit64122bc" path="res://scenes/roles/priest.tscn" id="15_suyxu"]
+[ext_resource type="PackedScene" uid="uid://b2v54u5lnqnaj" path="res://scenes/roles/prostitute.tscn" id="16_sgl2t"]
+[ext_resource type="PackedScene" uid="uid://b3rw0spx3yy6j" path="res://scenes/roles/spy.tscn" id="17_qouja"]
+[ext_resource type="PackedScene" uid="uid://o1f0cnqii4d5" path="res://scenes/scroll_container.tscn" id="19_1kice"]
 
 [node name="Game" type="Node2D" unique_id=569576961]
 script = ExtResource("1_uwrxv")
+assign = ExtResource("2_264po")
 
 [node name="HUD" parent="." unique_id=853009887 instance=ExtResource("2_yqjtg")]
+
+[node name="Roles" type="Node" parent="." unique_id=511836191]
+
+[node name="Ambassador" parent="Roles" unique_id=652463449 instance=ExtResource("3_rysoc")]
+
+[node name="Assassin" parent="Roles" unique_id=1167926390 instance=ExtResource("4_ssvqc")]
+
+[node name="Baron" parent="Roles" unique_id=1487446513 instance=ExtResource("5_264po")]
+
+[node name="Butler" parent="Roles" unique_id=1277199805 instance=ExtResource("6_1kice")]
+
+[node name="Constable" parent="Roles" unique_id=1844405164 instance=ExtResource("7_5newe")]
+
+[node name="Dame" parent="Roles" unique_id=729929450 instance=ExtResource("8_37s47")]
+
+[node name="Detective" parent="Roles" unique_id=1530289318 instance=ExtResource("9_bt5mj")]
+
+[node name="ForbiddenLover" parent="Roles" unique_id=1669389823 instance=ExtResource("10_e1j6l")]
+
+[node name="FortuneTeller" parent="Roles" unique_id=1990779525 instance=ExtResource("11_pl11u")]
+
+[node name="HopelessRomantic" parent="Roles" unique_id=798750664 instance=ExtResource("12_bhx41")]
+
+[node name="Huntsman" parent="Roles" unique_id=883199657 instance=ExtResource("13_qnb83")]
+
+[node name="MadScientist" parent="Roles" unique_id=1017167904 instance=ExtResource("14_sww3w")]
+
+[node name="Priest" parent="Roles" unique_id=1575575754 instance=ExtResource("15_suyxu")]
+
+[node name="Prostitute" parent="Roles" unique_id=1397151550 instance=ExtResource("16_sgl2t")]
+
+[node name="Spy" parent="Roles" unique_id=484157258 instance=ExtResource("17_qouja")]
+
+[node name="Scroller" parent="." unique_id=764241038 instance=ExtResource("19_1kice")]
+
+[connection signal="play" from="HUD" to="." method="_on_hud_play"]
