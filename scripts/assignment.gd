@@ -14,4 +14,3 @@ func create(p):
 func _on_button_pressed() -> void:
 	player.player_name = $HBoxContainer/LineEdit.text
 	queue_free()
-	print(player.role + ': ' + player.player_name)

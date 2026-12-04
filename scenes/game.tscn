@@ -60,4 +60,43 @@ assign = ExtResource("2_264po")
 
 [node name="Scroller" parent="." unique_id=764241038 instance=ExtResource("19_1kice")]
 
+[node name="Night" type="CanvasLayer" parent="." unique_id=599692533]
+
+[node name="Label" type="Label" parent="Night" unique_id=131529502]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Day" type="CanvasLayer" parent="." unique_id=274078239]
+
+[node name="Label" type="Label" parent="Day" unique_id=268457443]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Continue" type="Button" parent="." unique_id=405576869]
+offset_left = 241.0
+offset_top = 1183.0
+offset_right = 469.0
+offset_bottom = 1260.0
+theme_override_font_sizes/font_size = 50
+text = "Continue"
+
 [connection signal="play" from="HUD" to="." method="_on_hud_play"]
+[connection signal="start_game" from="Scroller" to="." method="_on_scroller_start_game"]
