@@ -21,6 +21,7 @@ const EVIL_TEAM = ['Assassin', "Baron", "Prostitute", "Spy"]
 func _ready() -> void:
 	$Scroller.hide()
 	$Continue.hide()
+	$Night.hide()
 	populate_players()
 	populate_powers_array()
 	
@@ -35,6 +36,7 @@ func populate_players():
 			living_good += 1
 		
 		players[child.role] = child
+		living.append(child)
 	
 	players["Dame"].butler = players["Butler"]
 	players["Butler"].master = players["Dame"]
@@ -65,9 +67,9 @@ func _on_scroller_start_game() -> void:
 	night1()
 	
 func night1():
-	$Night.show()
+	$Night1.show()
 	$Continue.show()
-	var night_label = $Night/Label
+	var night_label = $Night1/Label
 	night_label.text = "Give %s, the Constable, their hat." % players["Constable"].player_name
 	await $Continue.pressed
 	night_label.text = "Wake %s, the Butler, and show them their Master, %s, the Dame" % [players["Butler"].player_name, players["Dame"].player_name]
@@ -77,7 +79,12 @@ func night1():
 	run_night()
 	
 func run_night():
-	pass
+	$Night1.hide()
+	$Continue.hide()
+	$Night.show()
+	for player in night_powers:
+		await player.test_wake(living, $Night/VBoxContainer/Label, $Night/VBoxContainer/OptionButton, $Night/VBoxContainer/Button)
+			
 	
 func run_day():
 	pass

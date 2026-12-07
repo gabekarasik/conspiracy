@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://b2v54u5lnqnaj" path="res://scenes/roles/prostitute.tscn" id="16_sgl2t"]
 [ext_resource type="PackedScene" uid="uid://b3rw0spx3yy6j" path="res://scenes/roles/spy.tscn" id="17_qouja"]
 [ext_resource type="PackedScene" uid="uid://o1f0cnqii4d5" path="res://scenes/scroll_container.tscn" id="19_1kice"]
+[ext_resource type="PackedScene" uid="uid://cxv2ttfcpj2v3" path="res://scenes/night.tscn" id="20_1kice"]
 
 [node name="Game" type="Node2D" unique_id=569576961]
 script = ExtResource("1_uwrxv")
@@ -60,9 +61,9 @@ assign = ExtResource("2_264po")
 
 [node name="Scroller" parent="." unique_id=764241038 instance=ExtResource("19_1kice")]
 
-[node name="Night" type="CanvasLayer" parent="." unique_id=599692533]
+[node name="Night1" type="CanvasLayer" parent="." unique_id=599692533]
 
-[node name="Label" type="Label" parent="Night" unique_id=131529502]
+[node name="Label" type="Label" parent="Night1" unique_id=131529502]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -74,6 +75,8 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Night" parent="." unique_id=1658071585 instance=ExtResource("20_1kice")]
 
 [node name="Day" type="CanvasLayer" parent="." unique_id=274078239]
 
