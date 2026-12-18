@@ -1,12 +1,18 @@
 extends Player
 
 func wake_up(options, label, selector, button):
+	if status == "Dead":
+		return
+	
 	label.text = "Wake " + player_name + ", the " + role + ". Whom would you like to Seduce?"
 	
-	for i in range(options.size()):
-		var player = options[i]
-		selector.add_item(player.player_name)
-		selector.set_item_metadata(i, player)
+	var i = 0
+	for k in options:
+		var player = options[k]
+		if player.status == "Alive":
+			selector.add_item(player.player_name + ", the " + player.role)
+			selector.set_item_metadata(i, player)
+			i += 1
 	
 	selector.show()
 	await button.pressed
@@ -17,3 +23,4 @@ func wake_up(options, label, selector, button):
 	label.text = choice.player_name + ", the " + choice.role + " has been seduced."
 	
 	await button.pressed
+	return(choice)

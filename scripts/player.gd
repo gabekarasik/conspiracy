@@ -20,15 +20,7 @@ func _ready() -> void:
 	var role_name = name
 	role_name = role_name.replace('_', ' ').capitalize()
 	role = role_name
-	
-func test_wake(options, label, selector, button):
-	if status == "Dead":
-		return
-	
-	if role != "Butler" and seduced:
-		return
-		
-	await wake_up(options, label, selector, button)
+	status = "Alive"
 	
 func wake_up(options, label, selector, button):
 	return
