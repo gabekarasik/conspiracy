@@ -5,6 +5,7 @@ extends Control
 var team : String # Good or Evil
 var role : String # Role in the game
 var player_name : String # The name of the player
+var current_night : int
 
 var status : String # Alive or Dead
 
@@ -12,9 +13,7 @@ var status : String # Alive or Dead
 var seduced : bool = false
 var guarded : bool = false
 var baptized : bool = false
-
-# Any player could have a Butler
-var butler : Player = null
+var night_to_die : int
 
 func _ready() -> void:
 	var role_name = name

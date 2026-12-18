@@ -1,14 +1,14 @@
 extends Player
 
 func wake_up(options, label, selector, button):
-	if status == "Dead":
+	if status == "Dead" or current_night == 1:
 		return
 	
 	if seduced:
 		guarded = true
 		return self
 		
-	label.text = "Wake " + player_name + ", the " + role + ". Whom do they Guard?"
+	label.text = "Wake " + player_name + ", the Constable. Whom do they Guard?"
 	
 	var i = 0
 	for k in options:
@@ -24,7 +24,7 @@ func wake_up(options, label, selector, button):
 	
 	var choice = selector.get_selected_metadata()
 	choice.guarded = true
-	label.text = choice.player_name + ", the " + choice.role + " has been guarded."
+	label.text = choice.player_name + ", the " + choice.role + " has been Guarded."
 	
 	await button.pressed
 	return(choice)

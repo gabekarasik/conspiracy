@@ -20,7 +20,7 @@ func wake_up(options, label, selector, button):
 	
 	var choice = selector.get_selected_metadata()
 	choice.seduced = true
-	label.text = choice.player_name + ", the " + choice.role + " has been seduced."
+	label.text = choice.player_name + ", the " + choice.role + " has been Seduced."
 	
 	await button.pressed
 	return(choice)

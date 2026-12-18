@@ -3,6 +3,7 @@ extends Node2D
 # Tracking players
 var players : Dictionary
 var night_powers : Array = []
+var marked_for_death : Array = []
 
 # Tracking win conditions
 var living_good : int = 0
@@ -33,10 +34,11 @@ func populate_players():
 			child.team = "Good"
 			living_good += 1
 		
+		child.current_night = night
 		players[child.role] = child
 	
-	players["Dame"].butler = players["Butler"]
 	players["Butler"].master = players["Dame"]
+	players["Baron"].assassin = players["Assassin"]
 
 func populate_powers_array():
 	night_powers.append(players["Prostitute"])
@@ -85,6 +87,8 @@ func run_night():
 	for player in night_powers:
 		var affected = await player.wake_up(players, $Night/VBoxContainer/Label, $Night/VBoxContainer/OptionButton, $Night/VBoxContainer/Button)
 		if affected:
+			if affected.night_to_die > 0:
+				marked_for_death.append(affected)
 			reset.append(affected)
 		$Night/VBoxContainer/OptionButton.clear()
 	
