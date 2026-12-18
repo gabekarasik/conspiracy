@@ -87,14 +87,78 @@ func run_night():
 	for player in night_powers:
 		var affected = await player.wake_up(players, $Night/VBoxContainer/Label, $Night/VBoxContainer/OptionButton, $Night/VBoxContainer/Button)
 		if affected:
-			if affected.night_to_die > 0:
+			if affected.nights_to_die.size() > 0 and !(affected in marked_for_death):
 				marked_for_death.append(affected)
 			reset.append(affected)
 		$Night/VBoxContainer/OptionButton.clear()
 	
+	var announcements : Dictionary = {
+		"Guarded" : null,
+		"Deaths" : [],
+		"Resurrected" : null
+	}
+	
+	var unmark : Array = []
+	for player in marked_for_death:
+		for num in player.nights_to_die:
+			if num == night:
+				if player.kill():
+					if player.team == "Good":
+						living_good -= 1
+					else:
+						living_evil -= 1
+					unmark.append(player)
+					announcements["Deaths"].append(player.player_name)
+				else:
+					player.nights_to_die.erase(night)
+					if player.nights_to_die.size() == 0:
+						unmark.append(player)
+	for player in unmark:
+		marked_for_death.erase(player)
+		
 	for player in reset:
+		if player.guarded:
+			announcements["Guarded"] = player.player_name
 		player.seduced = false
 		player.guarded = false
 	
+	var mad_scientist = players["Mad Scientist"]
+	var ghost = mad_scientist.resurrection
+	if ghost:
+		ghost.status = "Alive"
+		announcements["Resurrected"] = ghost.player_name
+		mad_scientist.resurrection = null
+	
+	await show_announcements(announcements, $Night/VBoxContainer/Label, $Night/VBoxContainer/Button)
+	
+	run_day()
+	
+func show_announcements(announcements : Dictionary, label, button):
+	label.text = "Wake everyone, it's morning! Time to announce the Night's acctivities."
+	await button.pressed
+	
+	label.text = announcements["Guarded"] + " was Guarded by the Constable."
+	await button.pressed
+	
+	var deaths = announcements["Deaths"]
+	if deaths.size == 1:
+		label.text = deaths[0] + " has Died!"
+		await button.pressed
+	elif deaths.size > 1:
+		var names = ""
+		for i in range(deaths.size()):
+			if i == 0:
+				names += deaths[i]
+			elif i == deaths.size() - 1:
+				names += ", and " + deaths[i]
+			else:
+				names += ", " + deaths[i]
+		label.text = names + " have died!"
+		await button.pressed
+		
+	if announcements["Resurrected"]:
+		label.text = announcements["Resurrected"] + " has been brought back to life!"
+		await button.pressed
+		
 func run_day():
 	pass

@@ -22,7 +22,8 @@ func wake_up(options, label, selector, button):
 	
 	var choice = selector.get_selected_metadata()
 	power_used = true
-	choice.night_to_die = current_night
+	if !(current_night in choice.nights_to_die):
+		choice.nights_to_die.append(current_night)
 	label.text = choice.player_name + ", the " + choice.role + ", has been Hunted. They will die at the end of this Night."
 	
 	await button.pressed

@@ -24,8 +24,8 @@ func wake_up(options, label, selector, button):
 	selector.hide()
 	
 	var choice = selector.get_selected_metadata()
-	choice.night_to_die = current_night + 1
-	label.text = choice.player_name + ", the " + choice.role + " has been Marked for Death. They will die at the end of Night" + str(choice.night_to_die)
+	choice.nights_to_die.append(current_night + 1)
+	label.text = choice.player_name + ", the " + choice.role + " has been Marked for Death."
 	
 	await button.pressed
 	return(choice)

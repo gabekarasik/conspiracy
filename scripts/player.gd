@@ -13,7 +13,7 @@ var status : String # Alive or Dead
 var seduced : bool = false
 var guarded : bool = false
 var baptized : bool = false
-var night_to_die : int
+var nights_to_die : Array = []
 
 func _ready() -> void:
 	var role_name = name
@@ -23,3 +23,10 @@ func _ready() -> void:
 	
 func wake_up(options, label, selector, button):
 	return
+
+func kill():
+	if guarded:
+		return false
+	else:
+		status = "Dead"
+		return true
